@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Lost Item - Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    document.documentElement.setAttribute("data-theme", localStorage.getItem("campusTheme") || "light");
+  </script>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --nav-bg: #0f172a;
+      --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --nav-bg: #020617;
+      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .navbar {
+      background-color: var(--nav-bg);
+      color: #ffffff;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: 42px auto;
+      background: var(--bg-card);
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+
+    .form-container h1 {
+      margin-top: 0;
+      margin-bottom: 22px;
+      text-align: center;
+      color: var(--text-main);
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #3b82f6;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    @media (max-width: 540px) {
+      .form-container {
+        margin: 24px 16px;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="brand">Campus Lost &amp; Found</div>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/lost">Report Lost</a>
+      <a href="/found">Report Found</a>
+      <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()">Dark Mode</button>
+    </div>
+  </div>
+
+  <div class="form-container">
+    <h1>Report a Lost Item</h1>
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="item_name">Item Name</label>
+        <input type="text" id="item_name" name="item_name" placeholder="e.g., ID Card, Wallet, Keys" required>
+      </div>
+
+      <div class="form-group">
+        <label for="location">Last Seen Location</label>
+        <input type="text" id="location" name="location" placeholder="e.g., Library, Canteen" required>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" placeholder="Color, brand, or other details..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="photo">Item Photo (Optional)</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Lost Report</button>
+    </form>
+  </div>
+
+  <script>
+    function syncButtonLabel() {
+      const current = document.documentElement.getAttribute("data-theme");
+      document.getElementById("themeToggle").textContent = current === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("campusTheme", next);
+      syncButtonLabel();
+    }
+
+    syncButtonLabel();
+  </script>
+</body>
+</html>
